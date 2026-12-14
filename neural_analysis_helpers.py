@@ -2,13 +2,10 @@ import os
 
 import numpy as np
 import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-import scipy as sc
 import plotly.express as px
 import plotly.graph_objects as go
 from scipy import stats as scst
-from scipy.signal import correlate, correlation_lags, curve_fit
+from scipy.signal import correlate, correlation_lags
 
 def load_data(data_dir="Data/"):
     """Loads and preprocesses data from CSV and NPY files."""
@@ -181,7 +178,6 @@ def plot_neuronal_activity_avg_sum(filtered_data, frame_t, StimOn, StimOff, mode
     return fig
 
 
-
 def segment_data(filt_data, frame_t, StimOn, StimOff, pre_stim_samples=10, post_stim_samples=10):
     """
     Segments neuronal data around stimulus periods.
@@ -269,8 +265,6 @@ def segment_data_2(filt_data, frame_t, StimOn, StimOff, pre_stim_samples=5, time
 
     return segmented_data
 
-import plotly.graph_objects as go
-import numpy as np
 
 def plot_segmented_neuron_activity(segmented_data, max_plots=2):
     """
@@ -476,7 +470,6 @@ def compute_corr_matrix(neural_data, pop_avg, lag_range, dt, exclude_self=False)
     return corr_matrix, lag_times
 
 
-
 def get_correlation_arrays(pop_avg, neural_data, sampling_rate=0.032, max_lag_seconds=0.5):
     """
     Computes correlation arrays for each neuron and the population average.
@@ -501,7 +494,6 @@ def get_correlation_arrays(pop_avg, neural_data, sampling_rate=0.032, max_lag_se
     return np.array(correlation_neuron), np.array(lags_neuron)
 
 
-
 def plot_correlation_distributions(corr_df, title_suffix):
     """
     Plots box and violin plots for correlation distributions.
@@ -515,9 +507,6 @@ def plot_correlation_distributions(corr_df, title_suffix):
     fig_box.show()
     fig_vio.show()
 
-import pandas as pd
-import plotly.express as px
-import numpy as np
 
 def plot_com_comparison(com1, com2, n_neurons):
     """

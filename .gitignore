@@ -1,15 +1,20 @@
-venv
-/venv
-/Data
-Data
-ppt
-/ppt
-Data_1
-Figures
-/figures
-/Figures
+# Python
+__pycache__/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# OS
+.DS_Store
+
+# Local data and scratch work (not distributed)
+Data/
+Data_1/
+Figures/
+figures/
+ppt/
 aside.ipynb
-ex.txt
-mod.py
-test-2.py
 test-2.ipynb
+test-2.py
+mod.py
+ex.txt
